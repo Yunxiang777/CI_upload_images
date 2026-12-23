@@ -57,6 +57,7 @@ CREATE TABLE tbl_images (
 │   ├── config/
 │   │   ├── config.php           # base_url、index_page 等網站設定
 │   │   ├── database.php         # MySQL 連線設定
+│   │   ├── upload.php           # 共用上傳路徑與允許的圖片格式
 │   │   └── routes.php           # 預設控制器為 Main
 │   ├── controllers/
 │   │   ├── main.php             # 不依賴資料庫的上傳流程
@@ -82,8 +83,7 @@ CREATE TABLE tbl_images (
 ## 常見調整
 
 - **網站安裝路徑**：修改 `application/config/config.php` 的 `$config['base_url']`；若目錄不叫 `ci`，也修改 `.htaccess` 的 rewrite 目標。
-- **允許的副檔名**：在控制器 `main.php` 或 `Images_upload.php` 的 `$config['allowed_types']` 調整。
-- **上傳資料夾**：修改控制器的 `$config['upload_path']`，並建立對應資料夾與寫入權限。
+- **允許的副檔名與上傳資料夾**：修改 `application/config/upload.php`，並確保對應資料夾存在且可寫入。
 - **頁面標題與畫面**：編輯 `application/views/image_upload.php` 或 `images_upload.php`。
 - **預設首頁**：目前路由預設到 `main` 控制器；實際上傳頁需進入 `/main/image_upload`。
 

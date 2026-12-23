@@ -10,33 +10,31 @@ defined('BASEPATH') or exit('No direct script access allowed');
  */
 class Images_upload extends CI_Controller
 {
-    function image_upload()
+    public function image_upload()
     {
-        $data['title'] = "Upload Image using Ajax JQuery in CodeIgniter";
+        $data['title'] = 'Upload Image using Ajax JQuery in CodeIgniter';
         $this->load->model('Images_model');
         $data["image_data"] = $this->Images_model->fetch_image();
         $this->load->view('images_upload', $data);
     }
-    function ajax_upload()
+
+    public function ajax_upload()
     {
-        if (isset($_FILES["image_file"]["name"])) {
-            //這裡的config，跟ci文件夾config配置，是兩個完全不同的關係，這裡純粹是個array
-            $config['upload_path'] = './images/';
-            $config['allowed_types'] = 'jpg|jpeg|png|gif';
-            $this->load->library('upload', $config);
-            if (!$this->upload->do_upload('image_file')) { //input type的name
-                echo $this->upload->display_errors();
-            } else {
-                $data = $this->upload->data();
-
-                $this->load->model('Images_model');
-
-                $image_data = array(
-                    'name'          =>     $data["file_name"]
-                );
-                $this->Images_model->insert_image($image_data);
-                echo $this->Images_model->fetch_image();
-            }
+        if (!isset($_FILES['image_file']['name']) || $_FILES['image_file']['name'] === '') {
+            return;
         }
+
+        $this->config->load('upload', TRUE);
+        $this->load->library('upload', $this->config->item('upload'));
+
+        if (!$this->upload->do_upload('image_file')) {
+            $this->output->set_output($this->upload->display_errors());
+            return;
+        }
+
+        $data = $this->upload->data();
+        $this->load->model('Images_model');
+        $this->Images_model->insert_image(array('name' => $data['file_name']));
+        $this->output->set_output($this->Images_model->fetch_image());
     }
 }
